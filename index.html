@@ -645,7 +645,7 @@ function calc(anim){
   $('#tMonth').innerHTML = '<span class="'+(anim?'tick':'')+'">'+m+' $</span> <span class="u">'+(LANG==='fr'?'/ mois':'/ month')+'</span>';
   $('#tOnce').textContent = o ? ('+ '+(from?(LANG==='fr'?'dès ':'from '):'')+o+' $ '+(LANG==='fr'?'une fois':'one time')) : (LANG==='fr'?'Aucuns frais de départ':'No setup fee');
   var body = (LANG==='fr' ? 'Bonjour Elie, je suis intéressé(e) par : ' : 'Hi Elie, I\'m interested in: ') + (names.join(', ') || '-') + '.';
-  $('#calcSend').href = 'sms:+15149149680?&body=' + encodeURIComponent(body);
+  $('#calcSend').href = 'sms:+15149149680' + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body);
 }
 opts.addEventListener('change', function(){ calc(true); });
 renderOpts();
@@ -657,8 +657,13 @@ function msg(){
     ? 'Bonjour Elie, '+(n?'je m\'appelle '+n+'. ':'')+(b?'Mon commerce : '+b+' ('+t+'). ':'Type : '+t+'. ')+(m?m+' ':'')+'J\'aimerais une maquette gratuite.'
     : 'Hi Elie, '+(n?'my name is '+n+'. ':'')+(b?'My business: '+b+' ('+t+'). ':'Type: '+t+'. ')+(m?m+' ':'')+'I\'d like a free mockup.';
 }
-$('#sendSms').addEventListener('click', function(){ this.href = 'sms:+15149149680?&body=' + encodeURIComponent(msg()); });
-$('#sendMail').addEventListener('click', function(){ this.href = 'mailto:elie@studioelieweb.com?subject=' + encodeURIComponent(LANG==='fr'?'Maquette gratuite':'Free mockup') + '&body=' + encodeURIComponent(msg()); });
+function links(){
+  $('#sendSms').href = 'sms:+15149149680' + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(msg());
+  $('#sendMail').href = 'mailto:elie@studioelieweb.com?subject=' + encodeURIComponent(LANG==='fr'?'Maquette gratuite':'Free mockup') + '&body=' + encodeURIComponent(msg());
+}
+$('#form').addEventListener('input', links); $('#form').addEventListener('change', links);
+$('#sendSms').addEventListener('click', links); $('#sendMail').addEventListener('click', links);
+links();
 
 /* Language */
 var I18N = $$('[data-en]'); I18N.forEach(function(el){ el._fr = el.innerHTML; });
@@ -669,7 +674,7 @@ function setLang(l){
   I18N.forEach(function(el){ el.innerHTML = l==='en' ? el.dataset.en : el._fr; });
   TAG.dataset.tag = l==='en' ? 'Most popular' : 'Le plus populaire';
   $$('.lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===l); });
-  who(); tabLabels(); moveBar(); renderOpts();
+  who(); tabLabels(); moveBar(); renderOpts(); links();
   try{ localStorage.setItem('sew-lang', l); }catch(e){}
 }
 $$('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
