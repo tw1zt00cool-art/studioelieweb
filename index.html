@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d1b18'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23f6f2eb'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio Elie Web","url":"https://studioelieweb.com/","telephone":"+1-514-914-9680","email":"elie@studioelieweb.com","priceRange":"$$","knowsLanguage":["fr","en"],"makesOffer":{"@type":"Offer","name":"Site web clé en main","price":"129","priceCurrency":"CAD","description":"Par mois, tout compris : design bilingue, hébergement, domaine et modifications."},"areaServed":"Montréal","address":{"@type":"PostalAddress","streetAddress":"55, rue Quintin","addressLocality":"Montréal","addressRegion":"QC","postalCode":"H4N 3B1","addressCountry":"CA"},"description":"Sites web bilingues pour les commerces de Montréal, avis Google, fiche Google, menu QR et réseaux sociaux."}
 </script>
@@ -28,7 +28,7 @@
 :root{
   --ink:#f3ede4; --ink-2:#d3cbbf; --muted:#9b9388; --line:#2d2a26; --line-2:#23201d; --on-accent:#17110a;
   --paper:#0d0c0b; --paper-2:#141210; --white:#1a1816; --accent:#f2a541; --accent-dk:#d4862a;
-  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Fraunces",Georgia,serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; --hand:"Caveat","Segoe Print",cursive;
   --ease:cubic-bezier(.25,.8,.25,1);
 }
 *{box-sizing:border-box}
@@ -41,7 +41,11 @@ img,svg{display:block}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 h1,h2,h3,h4,h5{margin:0;font-weight:500}
-h1,h2{font-family:var(--serif);letter-spacing:-.015em}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em}
+h1,h2,h3,.brand,.price,.score .big,.total .t,.letter p.big,.cmp thead th,.mc-logo,.mc h4,.mc-menu .t{font-variation-settings:"SOFT" 100,"WONK" 1}
+h1,h2{font-weight:400}
+h1 em,h2 em,.mark{font-style:italic}
+.hand{font-family:var(--hand);font-weight:600;color:var(--accent);line-height:1.1}
 h2{font-size:clamp(32px,3.8vw,46px);line-height:1.1}
 h3{font-size:19px;font-weight:600}
 .kicker{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 14px}
@@ -367,6 +371,14 @@ footer a:hover{color:var(--accent)}
 .skip:focus{top:12px}
 a:focus-visible,button:focus-visible,summary:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
+/* Handwritten touches */
+.hero-note{display:flex;align-items:center;gap:6px;font-size:24px;margin:10px 0 0 34px;transform:rotate(-3deg);transform-origin:left}
+.hero-note svg{width:46px;height:24px;flex:none}
+.hero-note.reveal.in{transform:rotate(-3deg)}
+.sig b{font-family:var(--hand);font-size:34px;font-weight:600;color:var(--ink);line-height:.9;margin-bottom:2px}
+.letter .kicker{font-family:var(--hand);font-size:24px;font-weight:600;letter-spacing:0}
+.letter .kicker::before{display:none}
+
 /* Hero promise */
 .promise{display:flex;align-items:center;gap:12px;margin:26px 0 0;font-size:15px;color:var(--ink-2);max-width:500px}
 .promise i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-style:normal;font-size:16px}
@@ -467,6 +479,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
         <a href="#contact" class="btn btn-ink"><span data-en="Get my free mockup">Recevoir ma maquette gratuite</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="sms:+15149149680" class="link" data-en="or text 514-914-9680">ou textez au 514-914-9680</a>
       </div>
+      <p class="hand hero-note reveal" style="--d:.35s" aria-hidden="true"><svg viewBox="0 0 60 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M56 24C40 26 20 22 8 8"/><path d="M8 8l2 9M8 8l9 1"/></svg><span data-en="free, no strings!">gratuit, sans engagement !</span></p>
       <p class="promise reveal" style="--d:.18s"><i>E</i><span data-en="You deal directly with Elie, not a call centre. You see your mockup before paying anything.">Vous parlez directement à Elie, pas à un centre d'appels. Vous voyez votre maquette avant de payer quoi que ce soit.</span></p>
       <ul class="facts reveal" style="--d:.2s">
         <li data-en="<b>$129/month</b> all-inclusive"><b>129 $ / mois</b> tout compris</li>
