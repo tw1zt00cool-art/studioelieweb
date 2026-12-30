@@ -198,7 +198,7 @@ section.block{padding:100px 0}
 /* Before / after */
 .ba-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--white);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(242,165,65,.06),0 30px 120px -60px rgba(242,165,65,.25)}
 .ba-frame .chrome b{transition:color .3s}
-.ba-frame .chrome b.old{color:#c96a5a}
+.ba-frame .chrome b.is-old{color:#c96a5a}
 .ba{position:relative;overflow:hidden;user-select:none;touch-action:pan-y;background:var(--white)}
 .ba .layer-old{position:absolute;inset:0;z-index:2;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
 .ba .handle{position:absolute;z-index:3;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 18px 2px rgba(242,165,65,.55);pointer-events:none}
@@ -960,7 +960,7 @@ who();
 /* Before / after */
 var ba = $('#ba'), range = $('#baRange');
 var baUrl=$('#baUrl');
-function setBA(v){ ba.style.setProperty('--p', v+'%'); var old = v>60; baUrl.textContent = old ? 'maisoncedre.ca/index2.htm' : 'maisoncedre.ca'; baUrl.classList.toggle('old', old); }
+function setBA(v){ ba.style.setProperty('--p', v+'%'); var old = v>60; baUrl.textContent = old ? 'maisoncedre.ca/index2.htm' : 'maisoncedre.ca'; baUrl.classList.toggle('is-old', old); }
 range.addEventListener('input', function(){ setBA(range.value); ba.classList.add('touched'); });
 setBA(50);
 var baDone = false;
